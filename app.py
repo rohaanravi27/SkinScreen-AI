@@ -15,10 +15,16 @@ from disease_info import get_disease_info, GENERAL_FAQS, MEDICAL_DISCLAIMER
 # =====================================================
 # 1. PAGE + PROJECT CONFIG
 # =====================================================
-st.set_page_config(page_title="SkinScreen AI", page_icon="🔬",
-                   layout="wide", initial_sidebar_state="expanded")
-
 BASE_DIR = Path(__file__).resolve().parent
+APP_ICON = BASE_DIR / "skin_icon.png"
+
+st.set_page_config(
+    page_title="SkinScreen AI",
+    page_icon=str(APP_ICON) if APP_ICON.exists() else "🔬",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
 DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(exist_ok=True)
 DATABASE_PATH = DATA_DIR / "users.db"
